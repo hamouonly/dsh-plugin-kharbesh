@@ -94,8 +94,8 @@ export function apply(ctx) {
     name: "kharbesh_list_files",
     description: "List tracked file paths in Kharbesh. Optionally filter by a directory prefix and branch/ref.",
     parameters: {
-      directory: { type: "string", required: false, description: "Optional directory prefix, for example src/lib." },
-      ref: { type: "string", required: false, description: "Branch, tag, or commit; defaults to the repository default branch." },
+      directory: { type: "string", required: true, description: "Directory prefix, for example src/lib. Use an empty string for all directories." },
+      ref: { type: "string", required: true, description: "Branch, tag, or commit. Use an empty string for the repository default branch." },
     },
     output: { schema: { type: "string" }, render: (_args, value) => [{ type: "text", text: value }] },
     async execute(args) {
@@ -116,7 +116,7 @@ export function apply(ctx) {
     description: "Read a text file from hamouonly/tahadi-t. Output is capped to prevent oversized responses.",
     parameters: {
       path: { type: "string", required: true, description: "Repository-relative file path." },
-      ref: { type: "string", required: false, description: "Branch, tag, or commit; defaults to the default branch." },
+      ref: { type: "string", required: true, description: "Branch, tag, or commit; defaults to the default branch." },
     },
     output: { schema: { type: "string" }, render: (_args, value) => [{ type: "text", text: value }] },
     async execute(args) {
@@ -159,7 +159,7 @@ export function apply(ctx) {
     name: "kharbesh_list_pull_requests",
     description: "List pull requests in hamouonly/tahadi-t.",
     parameters: {
-      state: { type: "string", required: false, description: "open, closed, or all. Defaults to open." },
+      state: { type: "string", required: true, description: "open, closed, or all. Use an empty string for open." },
     },
     output: { schema: { type: "string" }, render: (_args, value) => [{ type: "text", text: value }] },
     async execute(args) {
@@ -182,7 +182,7 @@ export function apply(ctx) {
     description: "Create a branch in hamouonly/tahadi-t. Requires writes enabled and confirm=true.",
     parameters: {
       branch: { type: "string", required: true, description: "New branch name." },
-      from: { type: "string", required: false, description: "Existing branch or commit; defaults to the default branch." },
+      from: { type: "string", required: true, description: "Existing branch or commit. Use an empty string for the default branch." },
       confirm: { type: "boolean", required: true, description: "Must be true only after explicit human approval." },
     },
     output: { schema: { type: "string" }, render: (_args, value) => [{ type: "text", text: value }] },
@@ -243,9 +243,9 @@ export function apply(ctx) {
     description: "Open a pull request in hamouonly/tahadi-t. Requires writes enabled and confirm=true.",
     parameters: {
       title: { type: "string", required: true, description: "Pull request title." },
-      body: { type: "string", required: false, description: "Pull request description." },
+      body: { type: "string", required: true, description: "Pull request description. Use an empty string to omit." },
       head: { type: "string", required: true, description: "Source branch containing the changes." },
-      base: { type: "string", required: false, description: "Target branch; defaults to the repository default branch." },
+      base: { type: "string", required: true, description: "Target branch. Use an empty string for the repository default branch." },
       confirm: { type: "boolean", required: true, description: "Must be true only after explicit human approval." },
     },
     output: { schema: { type: "string" }, render: (_args, value) => [{ type: "text", text: value }] },
