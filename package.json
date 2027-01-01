@@ -4,12 +4,20 @@
   "description": "DeepSeek Harness tools for safely inspecting and managing the Kharbesh GitHub repository.",
   "type": "module",
   "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hamouonly/dsh-plugin-kharbesh.git"
+  },
+  "homepage": "https://github.com/hamouonly/dsh-plugin-kharbesh#readme",
   "files": [
     "index.js",
     "cordis.patch.yml",
     "README.md",
     "LICENSE"
   ],
+  "scripts": {
+    "check": "node --check index.js"
+  },
   "engines": {
     "node": ">=20"
   },
