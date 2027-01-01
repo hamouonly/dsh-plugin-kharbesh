@@ -1,0 +1,33 @@
+name: Plugin validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: npm run check
+      - name: Validate package manifest and bundle patch
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          if (pkg.name !== 'dsh-plugin-kharbesh') throw new Error('Unexpected package name');
+          if (pkg.dsh?.bundle?.patch !== './cordis.patch.yml') throw new Error('Missing dsh.bundle patch declaration');
+          const patch = fs.readFileSync(pkg.dsh.bundle.patch, 'utf8');
+          if (!patch.includes('name: dsh-plugin-kharbesh')) throw new Error('Bundle patch does not mount this package');
+          if (!fs.existsSync('README.md')) throw new Error('README missing');
+          console.log('Package manifest and bundle patch are valid.');
+          NODE
