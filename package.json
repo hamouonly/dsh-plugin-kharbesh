@@ -1,0 +1,25 @@
+{
+  "name": "dsh-plugin-kharbesh",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness tools for safely inspecting and managing the Kharbesh GitHub repository.",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "MIT"
+}
