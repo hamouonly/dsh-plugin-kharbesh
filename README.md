@@ -65,7 +65,7 @@ Every write tool also requires a `confirm: true` argument. This is an additional
 - The tools only target `hamouonly/tahadi-t`.
 - File reads are capped at 30,000 characters.
 - Code search follows GitHub's code-search API and its authentication/rate-limit rules.
-- GitHub writes create normal commits, branches, or pull requests; they do not deploy Workers, publish OTA updates, or build APKs.
+- Direct commits to the repository default branch are blocked; create a feature branch and open a pull request instead. GitHub writes do not deploy Workers, publish OTA updates, or build APKs.
 - Review diffs and CI results before merging. Never give an agent a token with broader permissions than required.
 
 ## Development
