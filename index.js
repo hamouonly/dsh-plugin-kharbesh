@@ -212,6 +212,10 @@ export function apply(ctx) {
     output: { schema: { type: "string" }, render: (_args, value) => [{ type: "text", text: value }] },
     async execute(args) {
       assertWriteAccess(args.confirm);
+      const repo = await github(`/repos/${REPOSITORY}`);
+      if (args.branch === repo.default_branch) {
+        throw new Error(`Direct commits to the default branch (${repo.default_branch}) are blocked. Create a feature branch and open a pull request.`);
+      }
       if (!args.path || args.path.split("/").includes("..")) throw new Error("Invalid repository file path.");
       const encodedPath = args.path.replace(/^\/+/, "").split("/").map(encodeURIComponent).join("/");
       let sha;
